@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Uniqlo-style Fashion Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <style>
+      /* Custom accent color for this page */
+      :root {
+        color-scheme: light;
+      }
+      .brand-red {
+        color: #e60012;
+      }
+      .bg-brand-red {
+        background-color: #e60012;
+      }
+      .border-brand-red {
+        border-color: #e60012;
+      }
+      .shadow-soft {
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+      }
+      .badge-pulse {
+        animation: badge-pulse 0.5s ease-in-out;
+      }
+      @keyframes badge-pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.25); }
+        100% { transform: scale(1); }
+      }
+    </style>
+  </head>
+  <body class="bg-white text-slate-900 antialiased">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+        <a href="#" class="flex items-center gap-3">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-sm bg-brand-red text-base font-semibold text-white">
+            U
+          </span>
+          <span class="text-sm font-medium tracking-[0.2em] uppercase text-slate-900">Uniqlo</span>
+        </a>
+
+        <nav class="hidden items-center gap-10 text-sm font-medium uppercase tracking-[0.16em] text-slate-700 md:flex" id="mainNav">
+          <a href="#women" class="hover:text-slate-900">Women</a>
+          <a href="#men" class="hover:text-slate-900">Men</a>
+          <a href="#kids" class="hover:text-slate-900">Kids</a>
+          <a href="#sale" class="hover:text-slate-900">Baby</a>
+        </nav>
+
+        <!-- Mobile menu button -->
+        <button id="mobileMenuButton" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-slate-700 transition hover:bg-slate-100 md:hidden">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <div class="hidden items-center gap-4 md:flex">
+          <div class="items-center gap-3 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-700 md:flex">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1110.5 3a7.5 7.5 0 016.15 12.65z" />
+            </svg>
+            <input type="search" placeholder="Cari produk" class="w-32 bg-transparent text-sm outline-none placeholder:text-slate-400" />
+          </div>
+
+          <button class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-slate-700 transition hover:bg-slate-100">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 116.364 6.364L12 14.364l1.318-1.318a4.5 4.5 0 116.364-6.364 4.5 4.5 0 01-6.364 6.364L12 13.414l-1.318-1.318a4.5 4.5 0 01-6.364-6.364z" />
+            </svg>
+          </button>
+
+          <button class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-slate-700 transition hover:bg-slate-100">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 116.364 6.364L12 14.364l1.318-1.318a4.5 4.5 0 116.364-6.364 4.5 4.5 0 01-6.364 6.364L12 13.414l-1.318-1.318a4.5 4.5 0 01-6.364-6.364z" />
+            </svg>
+          </button>
+
+          <button id="cartButton" class="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-slate-700 transition hover:bg-slate-100">
+            <span class="sr-only">Buka keranjang</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m12-9l2 9M9 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z" />
+            </svg>
+            <span id="cartCount" class="absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-red px-1.5 text-xs font-semibold text-white">0</span>
+          </button>
+        </div>
+
+        <!-- Mobile navigation menu hidden by default -->
+        <div id="mobileMenu" class="absolute inset-x-0 top-full hidden border-t border-slate-200 bg-white px-6 py-4 text-sm md:hidden">
+          <a href="#women" class="block py-2 text-slate-700 hover:text-slate-900">Women</a>
+          <a href="#men" class="block py-2 text-slate-700 hover:text-slate-900">Men</a>
+          <a href="#kids" class="block py-2 text-slate-700 hover:text-slate-900">Kids</a>
+          <a href="#sale" class="block py-2 text-slate-700 hover:text-slate-900">Baby</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Cart drawer for quick checkout -->
+    <aside id="cartDrawer" class="fixed inset-y-0 right-0 z-50 hidden w-full max-w-md overflow-y-auto border-l border-slate-200 bg-white shadow-2xl md:w-[420px]">
+      <div class="flex items-center justify-between border-b border-slate-200 p-6">
+        <div>
+          <h2 class="text-xl font-semibold text-slate-950">Keranjang Belanja</h2>
+          <p class="text-sm text-slate-500">Lihat item yang kamu pilih sebelum checkout.</p>
+        </div>
+        <button id="closeCart" class="rounded-full border border-slate-200 px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-100">Tutup</button>
+      </div>
+      <div id="cartItems" class="space-y-4 p-6">
+        <p class="text-sm text-slate-500">Belum ada item di keranjang.</p>
+      </div>
+      <div class="border-t border-slate-200 p-6">
+        <div class="flex items-center justify-between text-sm text-slate-500">
+          <span>Total</span>
+          <span id="cartTotal">Rp 0</span>
+        </div>
+        <button id="checkoutButton" class="mt-5 inline-flex w-full items-center justify-center rounded-full bg-brand-red px-6 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-[#c2000f] disabled:cursor-not-allowed disabled:opacity-50">
+          Bayar Sekarang
+        </button>
+      </div>
+    </aside>
+
+    <!-- Payment modal simulation -->
+    <div id="paymentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+      <div class="w-full max-w-2xl rounded-[2rem] bg-white p-8 shadow-2xl">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-semibold text-slate-950">Checkout Langkah demi Langkah</h2>
+            <p class="mt-2 text-sm text-slate-500">Lengkapi pembayaran dalam dua langkah cepat.</p>
+          </div>
+          <button id="closePaymentModal" class="rounded-full border border-slate-200 px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-100">Tutup</button>
+        </div>
+
+        <div class="mt-8 flex items-center gap-4">
+          <div id="stepIndicator1" class="flex-1 rounded-full border border-brand-red bg-brand-red/10 px-4 py-2 text-center text-xs font-semibold uppercase text-brand-red">1. Metode</div>
+          <div id="stepIndicator2" class="flex-1 rounded-full border border-slate-200 bg-slate-100 px-4 py-2 text-center text-xs font-semibold uppercase text-slate-500">2. Ringkasan</div>
+          <div id="stepIndicator3" class="flex-1 rounded-full border border-slate-200 bg-slate-100 px-4 py-2 text-center text-xs font-semibold uppercase text-slate-500">3. Selesai</div>
+        </div>
+
+        <div id="paymentStep1" class="mt-8">
+          <div class="rounded-3xl border border-slate-200 p-6">
+            <h3 class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">Pilih Gateway</h3>
+            <div class="mt-4 space-y-4">
+              <label class="flex cursor-pointer items-center gap-3 rounded-3xl border border-slate-200 p-4 transition hover:border-brand-red">
+                <input type="radio" name="paymentGateway" value="Midtrans" checked class="h-4 w-4 text-brand-red" />
+                <span class="text-sm font-medium text-slate-900">Midtrans</span>
+              </label>
+              <label class="flex cursor-pointer items-center gap-3 rounded-3xl border border-slate-200 p-4 transition hover:border-brand-red">
+                <input type="radio" name="paymentGateway" value="Xendit" class="h-4 w-4 text-brand-red" />
+                <span class="text-sm font-medium text-slate-900">Xendit</span>
+              </label>
+            </div>
+            <div class="mt-6 rounded-3xl bg-slate-50 p-4 text-sm text-slate-600">
+              <p class="font-semibold text-slate-900">Catatan:</p>
+              <p class="mt-2">Ini hanyalah simulasi langkah checkout. Tekan Lanjutkan untuk melihat ringkasan pembayaran.</p>
+            </div>
+            <p id="paymentError" class="mt-4 hidden rounded-3xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              Pastikan keranjang tidak kosong sebelum melanjutkan.
+            </p>
+            <div class="mt-8 flex justify-end">
+              <button id="gotoStep2" class="inline-flex items-center justify-center rounded-full bg-brand-red px-6 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-[#c2000f]">
+                Lanjutkan
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="paymentStep2" class="mt-8 hidden">
+          <div class="rounded-3xl border border-slate-200 p-6">
+            <h3 class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">Ringkasan Pembayaran</h3>
+            <div class="mt-4 space-y-4 text-sm text-slate-700">
+              <div class="flex items-center justify-between">
+                <span>Subtotal</span>
+                <span id="modalSubtotal">Rp 0</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>Ongkos Kirim</span>
+                <span>Rp 25.000</span>
+              </div>
+              <div class="flex items-center justify-between border-t border-slate-200 pt-4 text-base font-semibold text-slate-950">
+                <span>Total</span>
+                <span id="modalTotal">Rp 0</span>
+              </div>
+            </div>
+            <div class="mt-8 flex items-center gap-3">
+              <button id="backToStep1" class="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-slate-900 transition hover:border-slate-300 hover:bg-slate-50">
+                Kembali
+              </button>
+              <button id="confirmPayment" class="inline-flex items-center justify-center rounded-full bg-brand-red px-6 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-[#c2000f]">
+                Konfirmasi Pembayaran
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="paymentStep3" class="mt-8 hidden">
+          <div class="rounded-3xl border border-slate-200 p-8">
+            <div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-brand-red/10 text-brand-red">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-slate-950">Pembayaran Berhasil</h3>
+            <p id="paymentSuccessText" class="mt-4 text-sm text-slate-500">Pembayaran virtual Anda telah diproses. Terima kasih atas pesanan Anda.</p>
+            <div class="mt-8 space-y-4 rounded-3xl bg-slate-50 p-6 text-sm text-slate-700">
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <p class="text-xs uppercase tracking-[0.18em] text-slate-500">Nomor Pesanan</p>
+                  <p id="invoiceNumber" class="mt-1 font-semibold text-slate-900">#000000</p>
+                </div>
+                <div>
+                  <p class="text-xs uppercase tracking-[0.18em] text-slate-500">Metode Pembayaran</p>
+                  <p id="invoiceGateway" class="mt-1 font-semibold text-slate-900">Midtrans</p>
+                </div>
+              </div>
+              <div class="rounded-3xl border border-slate-200 bg-white p-4">
+                <h4 class="text-sm font-semibold text-slate-950">Ringkasan Item</h4>
+                <div id="invoiceItems" class="mt-4 space-y-3 text-sm text-slate-700"></div>
+              </div>
+              <div class="rounded-3xl border border-slate-200 bg-white p-4 text-sm text-slate-700">
+                <div class="flex items-center justify-between">
+                  <span>Subtotal</span>
+                  <span id="invoiceSubtotal">Rp 0</span>
+                </div>
+                <div class="mt-2 flex items-center justify-between">
+                  <span>Ongkos Kirim</span>
+                  <span>Rp 25.000</span>
+                </div>
+                <div class="mt-2 border-t border-slate-200 pt-3 font-semibold text-slate-950 flex items-center justify-between">
+                  <span>Total</span>
+                  <span id="invoiceTotal">Rp 0</span>
+                </div>
+              </div>
+            </div>
+            <button id="closePaymentModalAfter" class="mt-8 inline-flex w-full items-center justify-center rounded-full bg-brand-red px-6 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-[#c2000f]">
+              Kembali ke Toko
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main class="mx-auto max-w-7xl px-6 pb-20 pt-8">
+      <!-- Hero Carousel Section -->
+      <section class="relative overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-soft" aria-label="Hero banner">
+        <div class="grid gap-8 lg:grid-cols-[1.3fr_1fr] p-8 lg:p-12">
+          <!-- Hero text block: edit heading, subtitle, and CTA text here -->
+          <div class="flex flex-col justify-center gap-6">
+            <div class="inline-flex rounded-full border border-slate-200 px-4 py-2 text-sm uppercase tracking-[0.22em] text-slate-700">Spring Essentials</div>
+            <h1 class="max-w-xl text-4xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-5xl">
+              Everyday basics, reinvented for modern comfort.
+            </h1>
+            <p class="max-w-lg text-base leading-7 text-slate-600">
+              Temukan koleksi LifeWear kami: potongan minimalis, tekstur lembut, dan warna netral yang mudah dipakai setiap hari.
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="#featured" class="inline-flex items-center justify-center rounded-full bg-brand-red px-6 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-[#c2000f]">
+                Shop Now
+              </a>
+              <a href="#categories" class="text-sm font-medium uppercase tracking-[0.18em] text-slate-900 hover:text-slate-700">
+                Explore Collection
+              </a>
+            </div>
+          </div>
+
+          <!-- Swiper carousel container -->
+          <div class="relative overflow-hidden rounded-[2rem] bg-white shadow-xl">
+            <div class="swiper hero-swiper">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                  <div class="relative h-full w-full">
+                    <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=900&q=80" alt="Fashion hero 1" class="h-full w-full object-cover object-center" />
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-6 text-white">
+                      <p class="text-sm uppercase tracking-[0.22em] text-white/80">New Arrival</p>
+                      <p class="mt-2 text-xl font-semibold">Casual linen shirt</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="relative h-full w-full">
+                    <img src="https://images.unsplash.com/photo-1520975862785-4a7c59bd5bab?auto=format&fit=crop&w=900&q=80" alt="Fashion hero 2" class="h-full w-full object-cover object-center" />
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-6 text-white">
+                      <p class="text-sm uppercase tracking-[0.22em] text-white/80">Light Layers</p>
+                      <p class="mt-2 text-xl font-semibold">Effortless outerwear</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="relative h-full w-full">
+                    <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=900&q=80" alt="Fashion hero 3" class="h-full w-full object-cover object-center" />
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-6 text-white">
+                      <p class="text-sm uppercase tracking-[0.22em] text-white/80">Fresh Essentials</p>
+                      <p class="mt-2 text-xl font-semibold">Minimal design for daily wear</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Navigation buttons -->
+              <div class="swiper-button-prev text-slate-900"></div>
+              <div class="swiper-button-next text-slate-900"></div>
+              <div class="swiper-pagination"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- Popular Categories -->
+      <section id="categories" class="mt-16">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-sm uppercase tracking-[0.22em] text-slate-500">Kategori populer</p>
+            <h2 class="text-3xl font-semibold text-slate-950">Jelajahi musim terbaru</h2>
+          </div>
+          <a href="#" class="text-sm font-medium uppercase tracking-[0.18em] text-slate-900 hover:text-brand-red">
+            Lihat semua
+          </a>
+        </div>
+
+        <div class="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          <article class="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+            <img src="https://images.unsplash.com/photo-1521335629791-ce4aec67dd72?auto=format&fit=crop&w=800&q=80" alt="Kaos Polos" class="h-64 w-full object-cover transition duration-500 group-hover:scale-105" />
+            <div class="space-y-2 p-5">
+              <p class="text-sm uppercase tracking-[0.18em] text-slate-500">Kaos Polos</p>
+              <h3 class="text-lg font-semibold text-slate-950">Basic Tee</h3>
+            </div>
+          </article>
+          <article class="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+            <img src="https://images.unsplash.com/photo-1520975862785-4a7c59bd5bab?auto=format&fit=crop&w=800&q=80" alt="Jaket Outerwear" class="h-64 w-full object-cover transition duration-500 group-hover:scale-105" />
+            <div class="space-y-2 p-5">
+              <p class="text-sm uppercase tracking-[0.18em] text-slate-500">Jaket / Outerwear</p>
+              <h3 class="text-lg font-semibold text-slate-950">Light Jacket</h3>
+            </div>
+          </article>
+          <article class="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80" alt="Celana" class="h-64 w-full object-cover transition duration-500 group-hover:scale-105" />
+            <div class="space-y-2 p-5">
+              <p class="text-sm uppercase tracking-[0.18em] text-slate-500">Celana</p>
+              <h3 class="text-lg font-semibold text-slate-950">Tailored Pants</h3>
+            </div>
+          </article>
+          <article class="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+            <img src="https://images.unsplash.com/photo-1520975698518-0b4d8988d96f?auto=format&fit=crop&w=800&q=80" alt="Linen" class="h-64 w-full object-cover transition duration-500 group-hover:scale-105" />
+            <div class="space-y-2 p-5">
+              <p class="text-sm uppercase tracking-[0.18em] text-slate-500">Linen</p>
+              <h3 class="text-lg font-semibold text-slate-950">Soft Linen</h3>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Featured Products -->
+      <section id="featured" class="mt-20">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-sm uppercase tracking-[0.22em] text-slate-500">Produk unggulan</p>
+            <h2 class="text-3xl font-semibold text-slate-950">Pilihan favorit minggu ini</h2>
+          </div>
+          <a href="#" class="text-sm font-medium uppercase tracking-[0.18em] text-slate-900 hover:text-brand-red">
+            Lihat katalog
+          </a>
+        </div>
+
+        <div class="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          <!-- Product Card -->
+          <article class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+            <div class="relative">
+              <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80" alt="Soft Tee" class="h-96 w-full object-cover" />
+              <span class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-slate-700">Koleksi Baru</span>
+            </div>
+            <div class="space-y-4 p-6">
+              <div class="flex items-center gap-2">
+                <span class="h-3 w-3 rounded-full bg-slate-900"></span>
+                <span class="h-3 w-3 rounded-full bg-slate-400"></span>
+                <span class="h-3 w-3 rounded-full bg-brand-red"></span>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-slate-950">Soft Cotton Tee</h3>
+                <p class="mt-1 text-sm text-slate-500">Putih / Hitam / Merah</p>
+              </div>
+                      <p class="text-xl font-semibold text-slate-950">Rp 199.000</p>
+              <button data-id="prod-1" data-name="Soft Cotton Tee" data-price="199000" class="add-to-cart w-full rounded-full border border-slate-200 bg-white px-4 py-3 text-sm font-medium uppercase tracking-[0.18em] text-slate-900 transition hover:border-slate-300 hover:bg-slate-50">
+                Tambah ke Keranjang
+              </button>
+            </div>
+          </article>
+
+          <article class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+            <div class="relative">
+              <img src="https://images.unsplash.com/photo-1473236526905-66d5c626f785?auto=format&fit=crop&w=800&q=80" alt="Jacket" class="h-96 w-full object-cover" />
+              <span class="absolute left-4 top-4 rounded-full bg-brand-red px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-white">Diskon</span>
+            </div>
+            <div class="space-y-4 p-6">
+              <div class="flex items-center gap-2">
+                <span class="h-3 w-3 rounded-full bg-slate-900"></span>
+                <span class="h-3 w-3 rounded-full bg-slate-400"></span>
+                <span class="h-3 w-3 rounded-full bg-brand-red"></span>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-slate-950">Light Jacket</h3>
+                <p class="mt-1 text-sm text-slate-500">Navy / Beige / Black</p>
+              </div>
+                      <p class="text-xl font-semibold text-slate-950">Rp 399.000</p>
+              <button data-id="prod-2" data-name="Light Jacket" data-price="399000" class="add-to-cart w-full rounded-full border border-slate-200 bg-white px-4 py-3 text-sm font-medium uppercase tracking-[0.18em] text-slate-900 transition hover:border-slate-300 hover:bg-slate-50">
+                Tambah ke Keranjang
+              </button>
+            </div>
+          </article>
+
+          <article class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+            <div class="relative">
+              <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=800&q=80" alt="Pants" class="h-96 w-full object-cover" />
+            </div>
+            <div class="space-y-4 p-6">
+              <div class="flex items-center gap-2">
+                <span class="h-3 w-3 rounded-full bg-slate-900"></span>
+                <span class="h-3 w-3 rounded-full bg-slate-400"></span>
+                <span class="h-3 w-3 rounded-full bg-brand-red"></span>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-slate-950">Tailored Pants</h3>
+                <p class="mt-1 text-sm text-slate-500">Charcoal / Khaki / Black</p>
+              </div>
+              <p class="text-xl font-semibold text-slate-950">Rp 329.000</p>
+              <button data-id="prod-3" data-name="Tailored Pants" data-price="329000" class="add-to-cart w-full rounded-full border border-slate-200 bg-white px-4 py-3 text-sm font-medium uppercase tracking-[0.18em] text-slate-900 transition hover:border-slate-300 hover:bg-slate-50">
+                Tambah ke Keranjang
+              </button>
+            </div>
+          </article>
+
+          <article class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+            <div class="relative">
+              <img src="https://images.unsplash.com/photo-1521334884684-d80222895322?auto=format&fit=crop&w=800&q=80" alt="Linen shirt" class="h-96 w-full object-cover" />
+            </div>
+            <div class="space-y-4 p-6">
+              <div class="flex items-center gap-2">
+                <span class="h-3 w-3 rounded-full bg-slate-900"></span>
+                <span class="h-3 w-3 rounded-full bg-slate-400"></span>
+                <span class="h-3 w-3 rounded-full bg-brand-red"></span>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-slate-950">Relaxed Linen Shirt</h3>
+                <p class="mt-1 text-sm text-slate-500">Natural / Cream / Blue</p>
+              </div>
+              <p class="text-xl font-semibold text-slate-950">Rp 249.000</p>
+              <button data-id="prod-4" data-name="Relaxed Linen Shirt" data-price="249000" class="add-to-cart w-full rounded-full border border-slate-200 bg-white px-4 py-3 text-sm font-medium uppercase tracking-[0.18em] text-slate-900 transition hover:border-slate-300 hover:bg-slate-50">
+                Tambah ke Keranjang
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="mt-24 border-t border-slate-200 pt-16 pb-10 text-slate-700">
+        <!-- Footer: edit links, social channels, and newsletter copy here -->
+        <div class="grid gap-10 lg:grid-cols-4">
+          <div class="space-y-4">
+            <h3 class="text-lg font-semibold text-slate-950">Bantuan</h3>
+            <ul class="space-y-3 text-sm leading-7">
+              <li><a href="#" class="hover:text-slate-950">Status Pesanan</a></li>
+              <li><a href="#" class="hover:text-slate-950">Pengembalian</a></li>
+              <li><a href="#" class="hover:text-slate-950">Ukuran & Panduan</a></li>
+            </ul>
+          </div>
+          <div class="space-y-4">
+            <h3 class="text-lg font-semibold text-slate-950">Perusahaan</h3>
+            <ul class="space-y-3 text-sm leading-7">
+              <li><a href="#" class="hover:text-slate-950">Tentang Kami</a></li>
+              <li><a href="#" class="hover:text-slate-950">Karir</a></li>
+              <li><a href="#" class="hover:text-slate-950">Kebijakan Privasi</a></li>
+            </ul>
+          </div>
+          <div class="space-y-4">
+            <h3 class="text-lg font-semibold text-slate-950">Ikuti Kami</h3>
+            <div class="flex gap-3 text-slate-700">
+              <a href="#" class="rounded-full border border-slate-200 p-3 transition hover:bg-slate-100">IG</a>
+              <a href="#" class="rounded-full border border-slate-200 p-3 transition hover:bg-slate-100">FB</a>
+              <a href="#" class="rounded-full border border-slate-200 p-3 transition hover:bg-slate-100">TW</a>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <h3 class="text-lg font-semibold text-slate-950">Newsletter</h3>
+            <p class="text-sm leading-7 text-slate-500">Dapatkan update baru, koleksi terbaru, dan promo spesial langsung ke emailmu.</p>
+            <form class="flex flex-col gap-3 sm:flex-row">
+              <input type="email" placeholder="Email kamu" class="w-full rounded-full border border-slate-200 bg-white px-5 py-3 text-sm outline-none focus:border-brand-red focus:ring-2 focus:ring-brand-red/10" />
+              <button type="submit" class="rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-slate-800">
+                Daftar
+              </button>
+            </form>
+          </div>
+        </div>
+        <div class="mt-12 border-t border-slate-200 pt-6 text-sm text-slate-500">
+          <p>© 2026 Uniqlo Style Store. Semua hak cipta dilindungi.</p>
+        </div>
+      </footer>
+    </main>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+      <script>
+      // Mobile menu toggle for small screens.
+      const mobileMenuButton = document.getElementById('mobileMenuButton');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileMenuButton && mobileMenu) {
+        mobileMenuButton.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+      }
+
+      // Initialize Swiper carousel for the hero section.
+      const heroSwiper = new Swiper('.hero-swiper', {
+        loop: true,
+        speed: 800,
+        autoplay: {
+          delay: 6000,
+          disableOnInteraction: false,
+        },
+        navigation: {
+          nextEl: '.swiper-button-next',
+          prevEl: '.swiper-button-prev',
+        },
+        pagination: {
+          el: '.swiper-pagination',
+          clickable: true,
+        },
+      });
+
+      // Cart state and helpers.
+      const cartButton = document.getElementById('cartButton');
+      const cartDrawer = document.getElementById('cartDrawer');
+      const closeCart = document.getElementById('closeCart');
+      const cartItemsContainer = document.getElementById('cartItems');
+      const cartTotal = document.getElementById('cartTotal');
+      const cartCount = document.getElementById('cartCount');
+      const checkoutButton = document.getElementById('checkoutButton');
+
+      let cart = JSON.parse(localStorage.getItem('uniqloCart') || '[]');
+
+      function saveCart() {
+        localStorage.setItem('uniqloCart', JSON.stringify(cart));
+      }
+
+      function formatCurrency(value) {
+        return new Intl.NumberFormat('id-ID', {
+          style: 'currency',
+          currency: 'IDR',
+          maximumFractionDigits: 0,
+        }).format(value);
+      }
+
+      function updateCartSummary(pulse = false) {
+        const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+        cartTotal.textContent = formatCurrency(total);
+        cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+        checkoutButton.disabled = cart.length === 0;
+        if (pulse && cartCount) {
+          cartCount.classList.add('badge-pulse');
+          cartCount.addEventListener('animationend', () => {
+            cartCount.classList.remove('badge-pulse');
+          }, { once: true });
+        }
+      }
+
+      function renderCartItems() {
+        if (!cartItemsContainer) return;
+
+        if (cart.length === 0) {
+          cartItemsContainer.innerHTML = '<p class="text-sm text-slate-500">Belum ada item di keranjang.</p>';
+          return;
+        }
+
+        cartItemsContainer.innerHTML = cart.map(item => `
+          <div class="rounded-3xl border border-slate-200 bg-slate-50 p-4">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <h3 class="text-sm font-semibold text-slate-950">${item.name}</h3>
+                <p class="mt-1 text-xs text-slate-500">Harga satuan: ${formatCurrency(item.price)}</p>
+              </div>
+              <button data-id="${item.id}" class="remove-item rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-brand-red transition hover:bg-slate-100">
+                Hapus
+              </button>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-2 rounded-full border border-slate-200 bg-white p-2">
+                <button data-id="${item.id}" data-action="decrease" class="quantity-button inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 text-slate-600 transition hover:bg-slate-100">-</button>
+                <span class="min-w-[2rem] text-center text-sm font-semibold text-slate-900">${item.quantity}</span>
+                <button data-id="${item.id}" data-action="increase" class="quantity-button inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 text-slate-600 transition hover:bg-slate-100">+</button>
+              </div>
+              <div class="text-right">
+                <p class="text-sm text-slate-500">Subtotal</p>
+                <p class="text-base font-semibold text-slate-950">${formatCurrency(item.price * item.quantity)}</p>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        cartItemsContainer.querySelectorAll('.remove-item').forEach(button => {
+          button.addEventListener('click', () => {
+            const id = button.getAttribute('data-id');
+            const item = cart.find(item => item.id === id);
+            if (!item) return;
+            const confirmDelete = confirm(`Hapus ${item.name} dari keranjang?`);
+            if (!confirmDelete) return;
+            cart = cart.filter(item => item.id !== id);
+            saveCart();
+            renderCartItems();
+            updateCartSummary();
+          });
+        });
+
+        cartItemsContainer.querySelectorAll('.quantity-button').forEach(button => {
+          button.addEventListener('click', () => {
+            const id = button.getAttribute('data-id');
+            const action = button.getAttribute('data-action');
+            const item = cart.find(item => item.id === id);
+            if (!item) return;
+            if (action === 'increase') {
+              item.quantity += 1;
+            } else if (action === 'decrease') {
+              item.quantity = Math.max(1, item.quantity - 1);
+            }
+            saveCart();
+            renderCartItems();
+            updateCartSummary();
+          });
+        });
+      }
+
+      function openCartDrawer() {
+        cartDrawer.classList.remove('hidden');
+        renderCartItems();
+      }
+
+      function closeCartDrawer() {
+        cartDrawer.classList.add('hidden');
+      }
+
+      function addToCart(product) {
+        const existing = cart.find(item => item.id === product.id);
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          cart.push({ ...product, quantity: 1 });
+        }
+        saveCart();
+        updateCartSummary(true);
+        openCartDrawer();
+      }
+
+      document.querySelectorAll('.add-to-cart').forEach(button => {
+        button.addEventListener('click', () => {
+          const product = {
+            id: button.dataset.id,
+            name: button.dataset.name,
+            price: Number(button.dataset.price),
+          };
+          addToCart(product);
+        });
+      });
+
+      if (cartButton) {
+        cartButton.addEventListener('click', openCartDrawer);
+      }
+      if (closeCart) {
+        closeCart.addEventListener('click', closeCartDrawer);
+      }
+      const paymentModal = document.getElementById('paymentModal');
+      const closePaymentModal = document.getElementById('closePaymentModal');
+      const gotoStep2 = document.getElementById('gotoStep2');
+      const backToStep1 = document.getElementById('backToStep1');
+      const confirmPayment = document.getElementById('confirmPayment');
+      const closePaymentModalAfter = document.getElementById('closePaymentModalAfter');
+      const paymentError = document.getElementById('paymentError');
+      const modalSubtotal = document.getElementById('modalSubtotal');
+      const modalTotal = document.getElementById('modalTotal');
+      const invoiceNumber = document.getElementById('invoiceNumber');
+      const invoiceGateway = document.getElementById('invoiceGateway');
+      const invoiceItems = document.getElementById('invoiceItems');
+      const invoiceSubtotal = document.getElementById('invoiceSubtotal');
+      const invoiceTotal = document.getElementById('invoiceTotal');
+      const paymentStep1 = document.getElementById('paymentStep1');
+      const paymentStep2 = document.getElementById('paymentStep2');
+      const paymentStep3 = document.getElementById('paymentStep3');
+      const stepIndicator1 = document.getElementById('stepIndicator1');
+      const stepIndicator2 = document.getElementById('stepIndicator2');
+      const stepIndicator3 = document.getElementById('stepIndicator3');
+
+      function setPaymentStep(step) {
+        paymentStep1.classList.toggle('hidden', step !== 1);
+        paymentStep2.classList.toggle('hidden', step !== 2);
+        paymentStep3.classList.toggle('hidden', step !== 3);
+
+        stepIndicator1.classList.toggle('bg-brand-red/10', step >= 1);
+        stepIndicator1.classList.toggle('border-brand-red', step >= 1);
+        stepIndicator1.classList.toggle('text-brand-red', step >= 1);
+        stepIndicator1.classList.toggle('bg-slate-100', step < 1);
+
+        stepIndicator2.classList.toggle('bg-brand-red/10', step >= 2);
+        stepIndicator2.classList.toggle('border-brand-red', step >= 2);
+        stepIndicator2.classList.toggle('text-brand-red', step >= 2);
+        stepIndicator2.classList.toggle('bg-slate-100', step < 2);
+
+        stepIndicator3.classList.toggle('bg-brand-red/10', step >= 3);
+        stepIndicator3.classList.toggle('border-brand-red', step >= 3);
+        stepIndicator3.classList.toggle('text-brand-red', step >= 3);
+        stepIndicator3.classList.toggle('bg-slate-100', step < 3);
+      }
+
+      function openPaymentModal() {
+        if (cart.length === 0) {
+          alert('Pastikan keranjang tidak kosong sebelum checkout.');
+          return;
+        }
+        paymentModal.classList.remove('hidden');
+        const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+        modalSubtotal.textContent = formatCurrency(subtotal);
+        modalTotal.textContent = formatCurrency(subtotal + 25000);
+        if (paymentError) {
+          paymentError.classList.add('hidden');
+        }
+        setPaymentStep(1);
+      }
+
+      function closePaymentModalFn() {
+        paymentModal.classList.add('hidden');
+      }
+
+      function formatInvoiceNumber() {
+        return `INV-${Math.floor(100000 + Math.random() * 900000)}`;
+      }
+
+      function renderInvoice(selectedGateway) {
+        const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+        if (invoiceNumber) invoiceNumber.textContent = formatInvoiceNumber();
+        if (invoiceGateway) invoiceGateway.textContent = selectedGateway;
+        if (invoiceSubtotal) invoiceSubtotal.textContent = formatCurrency(subtotal);
+        if (invoiceTotal) invoiceTotal.textContent = formatCurrency(subtotal + 25000);
+        if (invoiceItems) {
+          invoiceItems.innerHTML = cart.map(item => `
+            <div class="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3">
+              <div>
+                <p class="font-semibold text-slate-950">${item.name}</p>
+                <p class="text-xs text-slate-500">${item.quantity} x ${formatCurrency(item.price)}</p>
+              </div>
+              <p class="font-semibold text-slate-950">${formatCurrency(item.price * item.quantity)}</p>
+            </div>
+          `).join('');
+        }
+      }
+
+      if (checkoutButton) {
+        checkoutButton.addEventListener('click', openPaymentModal);
+      }
+      if (closePaymentModal) {
+        closePaymentModal.addEventListener('click', closePaymentModalFn);
+      }
+      if (gotoStep2) {
+        gotoStep2.addEventListener('click', () => {
+          if (cart.length === 0) {
+            if (paymentError) {
+              paymentError.classList.remove('hidden');
+            }
+            return;
+          }
+          setPaymentStep(2);
+        });
+      }
+      if (backToStep1) {
+        backToStep1.addEventListener('click', () => {
+          setPaymentStep(1);
+        });
+      }
+      if (confirmPayment) {
+        confirmPayment.addEventListener('click', () => {
+          if (!cart.length) {
+            if (paymentError) {
+              paymentError.textContent = 'Keranjang kosong. Tambahkan item terlebih dahulu.';
+              paymentError.classList.remove('hidden');
+            }
+            return;
+          }
+          const selectedGateway = document.querySelector('input[name="paymentGateway"]:checked')?.value || 'Midtrans';
+          renderInvoice(selectedGateway);
+          localStorage.removeItem('uniqloCart');
+          cart = [];
+          renderCartItems();
+          updateCartSummary();
+          setPaymentStep(3);
+        });
+      }
+      if (closePaymentModalAfter) {
+        closePaymentModalAfter.addEventListener('click', () => {
+          closePaymentModalFn();
+        });
+      }
+
+      renderCartItems();
+      updateCartSummary();
+    </script>
+  </body>
+</html>
