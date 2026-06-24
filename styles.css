@@ -1,0 +1,54 @@
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: #ffffff;
+}
+
+.brand-red {
+  color: #e60012;
+}
+
+.bg-brand-red {
+  background-color: #e60012;
+}
+
+.border-brand-red {
+  border-color: #e60012;
+}
+
+.shadow-soft {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+}
+
+.badge-pulse {
+  animation: badge-pulse 0.5s ease-in-out;
+}
+
+@keyframes badge-pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.fade-in {
+  animation: fade-in 0.8s ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
